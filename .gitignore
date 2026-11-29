@@ -10,3 +10,5 @@ tokens*.json
 *.fls
 *.fdb_latexmk
 __pycache__/
+# Third-party Keycloak providers (downloaded, not committed)
+docker/providers/*.jar

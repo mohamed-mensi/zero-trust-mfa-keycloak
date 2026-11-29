@@ -23,6 +23,7 @@ TOTP, WebAuthn (passkeys), OIDC/JWT and IP-based adaptive MFA on a self-hosted K
 | `pkce.py` | Generate a PKCE `code_verifier` / `code_challenge` (S256) |
 | `a67_numbers.py` | Reproduce the probabilities and entropy figures used in the TOTP analysis |
 | `fwdtest.py` | Log in with a chosen `X-Forwarded-For` header and report whether an OTP is requested |
+| `c3.sh`            | Verify an ID token against the realm JWKS, show a tampered-payload rejection, then check the signature with OpenSSL (expects `tokens.json` in the working directory; it is git-ignored) |
 
 ## The setup
 
@@ -47,7 +48,7 @@ The realm is not exported in this repository, so recreate it by hand:
 1. Create the realm `zta-lab` and the user `agent.banque` (non-temporary password).
 2. Create the confidential client `api-bancaire` with redirect URI `http://localhost:10000/*`. Nothing needs to listen there: the authorization code is read from the failed redirect.
 3. Authentication, Policies: OTP policy (time-based, SHA-256, 6 digits, 30 s, look-around window 1) and the Webauthn Passwordless policy. Enable the *Configure OTP* and *Webauthn Register Passwordless* required actions.
-4. For the adaptive flow, an IP-condition authenticator extension was placed in `docker/providers/` (the compose file mounts that folder). The extension is a third-party JAR and is not included; the report (Lab 2.3) names what was used.
+4. For the adaptive flow, the IP-condition authenticator by Evosec (release `26.4.0_0`, asset `keycloak-ipaddress-authenticator-26.4.0_0-jar-with-dependencies.jar`) was placed in `docker/providers/` (the compose file mounts that folder). The JAR is third-party and is not included; see `docker/providers/README.md` for how to fetch and verify it. It was built for Keycloak 26.4 and loaded fine on 26.5.6 in this lab, but the release states no compatibility with 26.5.
 
 Do not run `docker compose down -v` unless you want to delete the database.
 
