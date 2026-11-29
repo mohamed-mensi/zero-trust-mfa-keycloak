@@ -1,0 +1,12 @@
+.env
+tokens*.json
+*token*.json
+*.bak
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+__pycache__/
